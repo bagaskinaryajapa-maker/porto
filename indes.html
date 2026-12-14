@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{Title}{block:PostTitle} – {PostTitle}{/block:PostTitle}</title>
+  <link rel="shortcut icon" href="{Favicon}">
+  <link rel="alternate" type="application/rss+xml" href="{RSS}">
+  {block:Description}<meta name="description" content="{MetaDescription}">{/block:Description}
+
+  <!-- Opsi kustomisasi (panel "Customize" Tumblr) -->
+  <meta name="color:Background" content="#0a0a0b">
+  <meta name="color:Text" content="#efefec">
+  <meta name="color:Muted" content="#8c8c8c">
+  <meta name="color:Line" content="#2a2a2c">
+  <meta name="color:Accent" content="#d9d9d6">
+  <meta name="image:Hero" content="">
+  <meta name="text:Hero headline" content="Building brands that move">
+  <meta name="text:Hero statement" content="Turning complexity into clarity">
+  <meta name="text:Hero caption" content="Building brands that move, by the studio.">
+  <meta name="text:Ribbon text" content="Turning complexity into clarity">
+  <meta name="text:Ribbon role" content="Creative director">
+  <meta name="text:Work title" content="Selected work">
+  <meta name="text:Work intro" content="Designing brands that feel as clear as they are memorable.">
+  <meta name="text:Footer headline" content="Let’s create something meaningful">
+  <meta name="if:Show hero" content="1">
+  <meta name="if:Show ribbon" content="1">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: {color:Background};
+      --text: {color:Text};
+      --muted: {color:Muted};
+      --line: {color:Line};
+      --accent: {color:Accent};
+      --pad: clamp(20px, 3.4vw, 48px);
+      --font: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 300 16px/1.6 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    ::selection { background: var(--accent); color: var(--bg); }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+    img, video, iframe { max-width: 100%; display: block; }
+
+    /* Teks kecil bergaya label */
+    .tiny { font-size: 10.5px; line-height: 1.5; letter-spacing: .05em; text-transform: uppercase; font-weight: 400; }
+    .muted { color: var(--muted); }
+    .bracket { display: inline-block; font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; font-weight: 400; padding: 6px 0; transition: color .2s; }
+    .bracket::before { content: "[ "; } .bracket::after { content: " ]"; }
+    .bracket:hover { color: var(--muted); }
+    .mark { display: inline-block; width: 12px; height: 5px; margin-right: 10px; vertical-align: middle;
+            background: linear-gradient(90deg, currentColor 0 5px, transparent 5px 7px, currentColor 7px 12px); }
+
+    .display { margin: 0; font-weight: 300; text-transform: uppercase; letter-spacing: -.025em; line-height: .98; font-size: clamp(2.4rem, 6.2vw, 6rem); }
+
+    /* ---------- Topbar ---------- */
+    .topbar { position: relative; z-index: 5; padding: 26px var(--pad) 0; text-align: center; }
+    .wordmark { font-size: 1.35rem; font-weight: 500; letter-spacing: -.03em; text-transform: lowercase; }
+    .topbar nav { margin-top: 10px; display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 28px; }
+    .topbar nav a { color: var(--muted); transition: color .2s; }
+    .topbar nav a:hover { color: var(--text); }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; margin: -76px 16px 0; height: calc(100vh - 32px); min-height: 700px; max-height: 1040px; overflow: hidden;
+            background: radial-gradient(120% 85% at 50% 0%, #46474a 0%, #17171a 52%, var(--bg) 100%); }
+    .hero-img { position: absolute; top: 0; bottom: 0; left: 22%; width: 56%; height: 100%; object-fit: cover; object-position: center top; border-radius: 0;
+                filter: grayscale(1) contrast(1.08) brightness(.92);
+                -webkit-mask-image: radial-gradient(closest-side at 50% 42%, #000 52%, transparent 100%);
+                mask-image: radial-gradient(closest-side at 50% 42%, #000 52%, transparent 100%); }
+    .hero-title { position: absolute; z-index: 2; top: 24%; left: var(--pad); max-width: 9ch; }
+    .hero-desc { position: absolute; z-index: 2; left: var(--pad); bottom: var(--pad); max-width: 30ch; color: var(--muted); }
+    .hero-desc .tiny { color: var(--text); margin-top: 14px; display: block; }
+    .hero-statement { position: absolute; z-index: 2; right: var(--pad); bottom: var(--pad); max-width: 11ch; text-align: right;
+                      background: linear-gradient(180deg, #fff 20%, #6d6e72 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-grain { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 55%, var(--bg) 100%); }
+    .hero-aside { position: absolute; z-index: 2; right: var(--pad); top: 34%; max-width: 22ch; color: var(--muted); }
+
+    /* ---------- Pita (satu momen gerak) ---------- */
+    .ribbon { position: relative; height: 300px; margin: 40px 0 0; overflow: hidden; }
+    .band { position: absolute; left: -10%; width: 120%; background: var(--accent); color: var(--bg); overflow: hidden; padding: 11px 0; }
+    .band.a { top: 70px; transform: rotate(-4deg); }
+    .band.b { top: 150px; transform: rotate(3.5deg); background: #bdbdba; }
+    .track { display: flex; width: max-content; gap: 48px; white-space: nowrap; animation: slide 38s linear infinite; }
+    .band.b .track { animation-direction: reverse; animation-duration: 46s; }
+    .track span::after { content: "■"; margin-left: 48px; font-size: 6px; vertical-align: middle; }
+    @keyframes slide { to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .track { animation: none; } }
+
+    /* ---------- Daftar karya ---------- */
+    .work { padding: 96px var(--pad) 40px; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 40px var(--pad); }
+    .work-side { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; position: sticky; top: 32px; align-self: start; min-height: 62vh; }
+    .work-side h2 { margin: 0; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; font-weight: 400; }
+    .work-intro { max-width: 22ch; font-size: clamp(1.05rem, 1.6vw, 1.45rem); text-transform: uppercase; letter-spacing: -.01em; line-height: 1.12; margin: 0; }
+
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 14px; }
+    @media (min-width: 1500px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .tile-media { position: relative; display: block; aspect-ratio: 1 / 1; overflow: hidden; background: #151517; }
+    .tile-media img, .tile-media iframe { width: 100%; height: 100%; object-fit: cover; border: 0; filter: grayscale(1) contrast(1.05); transition: filter .5s; }
+    .tile-media:hover img { filter: none; }
+    .tile .photoset img:nth-of-type(n+2) { display: none; }
+    .tile-text { display: flex; align-items: flex-end; padding: 18px; font-size: 1.05rem; line-height: 1.25; letter-spacing: -.01em; text-transform: uppercase; transition: background .2s, color .2s; }
+    .tile-text:hover { background: var(--accent); color: var(--bg); }
+    .tile-text span { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+    .tile-meta { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 14px; padding: 12px 0 10px; border-bottom: 1px solid var(--line); transition: background .2s, color .2s, padding .2s; }
+    .tile-meta > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tile:hover .tile-meta { background: var(--accent); color: var(--bg); padding-left: 10px; padding-right: 10px; border-color: var(--accent); }
+    .tile:hover .tile-meta .muted { color: var(--bg); }
+
+    .pagination { grid-column: 2; display: flex; justify-content: space-between; padding-top: 8px; }
+    .empty { grid-column: 2; color: var(--muted); }
+
+    /* ---------- Tombol tampilan & mode daftar (desktop) ---------- */
+    .views { display: flex; gap: 20px; }
+    .views button { all: unset; cursor: pointer; font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); padding: 4px 0; border-bottom: 1px solid transparent; transition: color .2s; }
+    .views button:hover { color: var(--text); }
+    .views button[aria-pressed="true"] { color: var(--text); border-color: var(--text); }
+    .views button:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+    .grid.is-list { grid-template-columns: 1fr; gap: 0; }
+    .grid.is-list .tile-media { display: none; }
+    .grid.is-list .tile-meta { grid-template-columns: minmax(0, 1fr) 220px 80px; padding: 22px 0 20px; font-size: 14px; border-top: 0; }
+    .grid.is-list .tile:first-child .tile-meta { border-top: 1px solid var(--line); }
+    .preview { position: fixed; left: 0; top: 0; width: 260px; height: 260px; object-fit: cover; pointer-events: none; z-index: 20; opacity: 0; transition: opacity .15s; filter: grayscale(1) contrast(1.05); }
+    .preview.on { opacity: 1; }
+
+    /* ---------- Permalink ---------- */
+    .single { padding: 160px var(--pad) 40px; max-width: 1100px; margin: 0 auto; }
+    .single h1 { margin-bottom: 48px; }
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0 24px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 0; margin-bottom: 56px; }
+    .facts div > span { display: block; color: var(--muted); }
+    .body { max-width: 680px; font-size: 1.06rem; line-height: 1.7; }
+    .body > *:first-child { margin-top: 0; }
+    .body p { margin: 0 0 1.2em; }
+    .body a { border-bottom: 1px solid var(--muted); }
+    .body a:hover { border-color: var(--text); }
+    .body blockquote { margin: 1.6em 0; padding-left: 20px; border-left: 1px solid var(--muted); color: var(--muted); }
+    .body pre { overflow-x: auto; padding: 16px; border: 1px solid var(--line); font-size: .85rem; }
+    .body figure { margin: 1.6em 0; }
+    .full { margin: 0 0 40px; } .full img { width: 100%; height: auto; }
+    .quote-big { font-size: clamp(1.6rem, 3.6vw, 3rem); line-height: 1.12; letter-spacing: -.02em; text-transform: uppercase; margin: 0 0 24px; }
+    .chat { list-style: none; padding: 0; margin: 0 0 24px; } .chat li { margin: 0 0 .5em; } .chat b { font-weight: 500; }
+    .qa { border: 1px solid var(--line); padding: 18px 20px; margin-bottom: 28px; max-width: 680px; }
+    .notes { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); max-width: 680px; font-size: .9rem; color: var(--muted); }
+    .notes ol.notes { list-style: none; margin: 0; padding: 0; border: 0; }
+    .notes li { padding: 8px 0; }
+    .notes img.avatar { display: inline-block; width: 18px; height: 18px; border-radius: 50%; vertical-align: -4px; margin-right: 8px; }
+    .single-nav { display: flex; justify-content: space-between; margin-top: 72px; }
+
+    /* ---------- Footer ---------- */
+    footer.site { margin-top: 120px; padding: 72px var(--pad) 0; position: relative; overflow: hidden; }
+    .foot-top { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 32px var(--pad); align-items: start; }
+    .foot-top h2 { margin: 0; font-size: clamp(1rem, 1.5vw, 1.35rem); font-weight: 300; text-transform: uppercase; letter-spacing: -.01em; line-height: 1.15; max-width: 16ch; }
+    .foot-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 36px; text-align: right; }
+    .foot-links a { color: var(--muted); transition: color .2s; } .foot-links a:hover { color: var(--text); }
+    .foot-big { margin: 56px 0 0; font-size: clamp(5rem, 24vw, 26rem); font-weight: 500; letter-spacing: -.06em; line-height: .78; text-transform: lowercase; white-space: nowrap;
+                background: linear-gradient(180deg, #55565a 0%, #1a1a1c 70%, var(--bg) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; height: .62em; overflow: hidden; }
+    .copy { position: absolute; left: var(--pad); bottom: 14px; color: var(--muted); }
+
+    /* ---------- Responsif ---------- */
+    @media (max-width: 900px) {
+      .work, .foot-top { grid-template-columns: 1fr; }
+      .work-side { position: static; min-height: 0; } .views, .preview { display: none; } .hero { height: auto; }
+      .hero-aside { display: none; }
+      .pagination, .empty { grid-column: 1; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .foot-links { justify-content: flex-start; text-align: left; }
+      .hero { min-height: 640px; }
+      .hero-img { left: 0; width: 100%; }
+      .hero-title { top: 22%; }
+      .hero-statement { max-width: 9ch; }
+    }
+    @media (max-width: 520px) { .grid { gap: 32px 10px; } .tile-meta .muted:nth-child(2) { display: none; } .tile-meta { grid-template-columns: 1fr auto; } }
+  </style>
+  {CustomCSS}
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a class="wordmark" href="/">{Title}</a>
+    <nav class="tiny" aria-label="Utama">
+      {block:HasPages}{block:Pages}<a href="{URL}">{Label}</a>{/block:Pages}{/block:HasPages}
+      <a href="/archive">Arsip</a>
+    </nav>
+  </header>
+
+  {block:IndexPage}
+  {block:IfShowHero}
+  <section class="hero" aria-label="Pembuka">
+    {block:IfHeroImage}<img class="hero-img" src="{image:Hero}" alt="">{/block:IfHeroImage}
+    {block:IfNotHeroImage}<img class="hero-img" src="{PortraitURL-512}" alt="{Title}">{/block:IfNotHeroImage}
+    <div class="hero-grain"></div>
+    <div class="hero-aside tiny"><span class="mark"></span>{text:Hero caption}</div>
+    <h1 class="display hero-title">{text:Hero headline}</h1>
+    <div class="hero-desc">
+      {block:Description}<span class="tiny muted">{Description}</span>{/block:Description}
+      <a class="bracket" href="/archive">Lihat arsip</a>
+    </div>
+    <p class="display hero-statement">{text:Hero statement}</p>
+  </section>
+  {/block:IfShowHero}
+
+  {block:IfShowRibbon}
+  <div class="ribbon" aria-hidden="true">
+    <div class="band a tiny"><div class="track">
+      <span>{text:Ribbon text}</span><span>{text:Ribbon role}</span><span>{text:Ribbon text}</span><span>{text:Ribbon role}</span><span>{text:Ribbon text}</span><span>{text:Ribbon role}</span>
+      <span>{text:Ribbon text}</span><span>{text:Ribbon role}</span><span>{text:Ribbon text}</span><span>{text:Ribbon role}</span><span>{text:Ribbon text}</span><span>{text:Ribbon role}</span>
+    </div></div>
+    <div class="band b tiny"><div class="track">
+      <span>{text:Ribbon role}</span><span>{text:Ribbon text}</span><span>{text:Ribbon role}</span><span>{text:Ribbon text}</span><span>{text:Ribbon role}</span><span>{text:Ribbon text}</span>
+      <span>{text:Ribbon role}</span><span>{text:Ribbon text}</span><span>{text:Ribbon role}</span><span>{text:Ribbon text}</span><span>{text:Ribbon role}</span><span>{text:Ribbon text}</span>
+    </div></div>
+  </div>
+  {/block:IfShowRibbon}
+  {/block:IndexPage}
+
+  <main>
+    {block:IndexPage}
+    <section class="work" id="karya">
+      <div class="work-side">
+        <h2><span class="mark"></span>{text:Work title}</h2>
+        <p class="work-intro">{text:Work intro}</p>
+        <div class="views" role="group" aria-label="Tampilan karya">
+          <button type="button" data-view="grid" aria-pressed="true">Grid</button>
+          <button type="button" data-view="list" aria-pressed="false">Daftar</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        {block:NoSearchResults}<p class="empty tiny">Tidak ada hasil untuk “{SearchQuery}”.</p>{/block:NoSearchResults}
+
+        {block:Posts}
+        <article class="tile">
+          {block:Photo}<a class="tile-media" href="{Permalink}"><img src="{PhotoURL-500}" alt="{PhotoAlt}" loading="lazy"></a>{/block:Photo}
+          {block:Photoset}<a class="tile-media photoset" href="{Permalink}">{block:Photos}<img src="{PhotoURL-500}" alt="" loading="lazy">{/block:Photos}</a>{/block:Photoset}
+          {block:Video}<a class="tile-media" href="{Permalink}">{Video-500}</a>{/block:Video}
+          {block:Text}<a class="tile-media tile-text" href="{Permalink}"><span>{PostSummary}</span></a>{/block:Text}
+          {block:Quote}<a class="tile-media tile-text" href="{Permalink}"><span>{PostSummary}</span></a>{/block:Quote}
+          {block:Link}<a class="tile-media tile-text" href="{Permalink}"><span>{Name}</span></a>{/block:Link}
+          {block:Chat}<a class="tile-media tile-text" href="{Permalink}"><span>{PostSummary}</span></a>{/block:Chat}
+          {block:Audio}<a class="tile-media tile-text" href="{Permalink}"><span>{PostSummary}</span></a>{/block:Audio}
+          {block:Answer}<a class="tile-media tile-text" href="{Permalink}"><span>{Question}</span></a>{/block:Answer}
+
+          <a class="tile-meta tiny" href="{Permalink}">
+            <span><span class="mark"></span>{PostSummary}</span>
+            <span class="muted">{block:Text}Teks{/block:Text}{block:Photo}Foto{/block:Photo}{block:Photoset}Foto{/block:Photoset}{block:Quote}Kutipan{/block:Quote}{block:Link}Tautan{/block:Link}{block:Chat}Obrolan{/block:Chat}{block:Video}Video{/block:Video}{block:Audio}Audio{/block:Audio}{block:Answer}Tanya jawab{/block:Answer}</span>
+            <span class="muted">{block:Date}{Year}{/block:Date}</span>
+          </a>
+        </article>
+        {/block:Posts}
+      </div>
+
+      {block:Pagination}
+      <nav class="pagination" aria-label="Halaman">
+        <span>{block:PreviousPage}<a class="bracket" href="{PreviousPage}">Lebih baru</a>{/block:PreviousPage}</span>
+        <span>{block:NextPage}<a class="bracket" href="{NextPage}">Lebih lama</a>{/block:NextPage}</span>
+      </nav>
+      {/block:Pagination}
+    </section>
+    {/block:IndexPage}
+
+    {block:PermalinkPage}
+    {block:Posts}
+    <article class="single">
+      {block:Text}{block:Title}<h1 class="display">{Title}</h1>{/block:Title}{/block:Text}
+      {block:Chat}{block:Title}<h1 class="display">{Title}</h1>{/block:Title}{/block:Chat}
+      {block:Link}<h1 class="display"><a href="{URL}" {Target}>{Name}</a></h1>{/block:Link}
+
+      <div class="facts tiny">
+        <div><span>Tanggal</span>{block:Date}{DayOfMonth} {Month} {Year}{/block:Date}</div>
+        <div><span>Jenis</span>{block:Text}Teks{/block:Text}{block:Photo}Foto{/block:Photo}{block:Photoset}Foto{/block:Photoset}{block:Quote}Kutipan{/block:Quote}{block:Link}Tautan{/block:Link}{block:Chat}Obrolan{/block:Chat}{block:Video}Video{/block:Video}{block:Audio}Audio{/block:Audio}{block:Answer}Tanya jawab{/block:Answer}</div>
+        {block:HasTags}<div><span>Tag</span>{block:Tags}<a href="{TagURL}">#{Tag}</a> {/block:Tags}</div>{/block:HasTags}
+        {block:NoteCount}<div><span>Catatan</span>{NoteCount}</div>{/block:NoteCount}
+      </div>
+
+      {block:Text}<div class="body">{Body}</div>{/block:Text}
+      {block:Photo}<figure class="full"><img src="{PhotoURL-HighRes}" alt="{PhotoAlt}"></figure>{block:Caption}<div class="body">{Caption}</div>{/block:Caption}{/block:Photo}
+      {block:Photoset}<div class="full">{Photoset-700}</div>{block:Caption}<div class="body">{Caption}</div>{/block:Caption}{/block:Photoset}
+      {block:Quote}<p class="quote-big">{Quote}</p>{block:Source}<div class="body muted">{Source}</div>{/block:Source}{/block:Quote}
+      {block:Link}{block:Description}<div class="body">{Description}</div>{/block:Description}{/block:Link}
+      {block:Chat}<ul class="chat">{block:Lines}<li>{block:Label}<b>{Label}</b> {/block:Label}{Line}</li>{/block:Lines}</ul>{/block:Chat}
+      {block:Video}<div class="full">{Video-700}</div>{block:Caption}<div class="body">{Caption}</div>{/block:Caption}{/block:Video}
+      {block:Audio}<div class="full">{AudioEmbed-500}</div>{block:Caption}<div class="body">{Caption}</div>{/block:Caption}{/block:Audio}
+      {block:Answer}<div class="qa"><span class="tiny muted">{Asker} bertanya</span><br>{Question}</div><div class="body">{Answer}</div>{/block:Answer}
+
+      {block:PostNotes}<section class="notes" aria-label="Catatan">{PostNotes-64}</section>{/block:PostNotes}
+
+      <nav class="single-nav">
+        <span>{block:PreviousPost}<a class="bracket" href="{PreviousPost}">Sebelumnya</a>{/block:PreviousPost}</span>
+        <a class="bracket" href="/">Semua karya</a>
+        <span>{block:NextPost}<a class="bracket" href="{NextPost}">Berikutnya</a>{/block:NextPost}</span>
+      </nav>
+    </article>
+    {/block:Posts}
+    {/block:PermalinkPage}
+  </main>
+
+  <footer class="site">
+    <div class="foot-top">
+      <h2><span class="mark"></span>{text:Footer headline}</h2>
+      <nav class="foot-links tiny" aria-label="Tautan">
+        {block:AskEnabled}<a href="/ask">{AskLabel}</a>{/block:AskEnabled}
+        {block:HasPages}{block:Pages}<a href="{URL}">{Label}</a>{/block:Pages}{/block:HasPages}
+        <a href="/archive">Arsip</a>
+        <a href="{RSS}">RSS</a>
+      </nav>
+    </div>
+    <p class="foot-big" aria-hidden="true">{Title}</p>
+    <span class="copy tiny">© {CopyrightYears} {Title}</span>
+  </footer>
+
+  <script>
+    (function () {
+      var grid = document.querySelector('.grid');
+      if (!grid) return;
+      var buttons = document.querySelectorAll('.views button');
+      var preview = document.createElement('img');
+      preview.className = 'preview';
+      preview.alt = '';
+      document.body.appendChild(preview);
+
+      function setView(v) {
+        grid.classList.toggle('is-list', v === 'list');
+        for (var i = 0; i < buttons.length; i++) {
+          buttons[i].setAttribute('aria-pressed', String(buttons[i].getAttribute('data-view') === v));
+        }
+        preview.classList.remove('on');
+        try { localStorage.setItem('work-view', v); } catch (e) {}
+      }
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].addEventListener('click', function () { setView(this.getAttribute('data-view')); });
+      }
+      try { var saved = localStorage.getItem('work-view'); if (saved) setView(saved); } catch (e) {}
+
+      grid.addEventListener('mousemove', function (e) {
+        if (!grid.classList.contains('is-list')) return;
+        preview.style.transform = 'translate(' + (e.clientX + 28) + 'px,' + (e.clientY - 130) + 'px)';
+      });
+      Array.prototype.forEach.call(grid.querySelectorAll('.tile'), function (tile) {
+        tile.addEventListener('mouseenter', function () {
+          if (!grid.classList.contains('is-list')) return;
+          var img = tile.querySelector('.tile-media img');
+          if (img) { preview.src = img.currentSrc || img.src; preview.classList.add('on'); }
+        });
+        tile.addEventListener('mouseleave', function () { preview.classList.remove('on'); });
+      });
+    })();
+  </script>
+</body>
+</html>
